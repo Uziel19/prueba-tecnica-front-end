@@ -1,0 +1,325 @@
+<section class="py-26 max-w-5/6 mx-auto">
+
+    <h2 class="text-center text-6xl font-semibold mb-12 lg:text-7xl">Explore Instant Coupons</h2>
+
+
+  <div>
+
+
+
+    <form class="w-full flex justify-center mb-10 md:hidden ">
+
+      <select #category class="
+          rounded-4xl px-5 py-2 uppercase border-2 border-gray-400
+          text-sm font-semibold lg:text-[16px] cursor-pointer
+          transition-all duration-300 ease-in-out
+          hover:border-gray-500 hover:shadow-md
+          focus:outline-none focus:border-gray-600 focus:ring-4 focus:ring-gray-200
+          active:scale-95
+    "
+    (click)="idCategory.set(category.value)"
+
+    >
+
+      <option selected disabled class="uppercase">Select Category</option>
+
+
+        @for(category of categories(); track $index){
+
+          <option  [value]="category.id_categoria">{{category.nombre_categoria}}</option>
+        }
+
+      </select>
+
+
+    </form>
+
+    <div class="hidden md:flex md:flex-wrap md:gap-3.5 md:justify-center mb-10 lg:max-w-5/6 lg:mx-auto ">
+
+
+       @for(category of categories(); track $index){
+
+
+          <button [value]="category.id_categoria" class=" px-4 py-2  rounded-4xl cursor-pointer text-sm lg:text-[16px] font-semibold"
+            (click)="idCategory.set(category.id_categoria)"
+              [class.bg-black]="idCategory() === category.id_categoria"
+              [class.text-white]="idCategory() === category.id_categoria"
+              [class.bg-gray-200]="idCategory() !== category.id_categoria"
+              [class.text-black]="idCategory() !== category.id_categoria"
+          >
+           {{category.nombre_categoria}}
+
+          </button>
+
+        }
+
+
+
+
+
+    </div>
+
+
+    <div class="md:flex md:justify-between md:items-center mb-12">
+
+
+
+      <h3 class="text-xl lg:text-2xl font-semibold text-center mb-6 md:mb-0">Featuered Instant Coupons ({{ brandsResource.value()?.Reg_entregados ?? "..."}})</h3>
+
+
+
+      <div class="flex justify-center md:gap-2 ">
+
+        <button
+          class="hidden md:block cursor-pointer text-blue-800 py-2 px-2.5  rounded-sm"
+          (click)="isDisignGrid.set(false)"
+          [class.bg-blue-800]="!isDisignGrid()"
+          [class.text-white]="!isDisignGrid()"
+
+
+          >
+
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none">
+            <circle cx="5" cy="6" r="1.4" fill="currentColor" />
+            <circle cx="5" cy="12" r="1.4" fill="currentColor" />
+            <circle cx="5" cy="18" r="1.4" fill="currentColor" />
+
+            <path d="M9 5.3H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M9 11.3H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M9 17.3H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+
+        </button>
+
+        <button
+          class="hidden md:block cursor-pointer text-blue-800 py-2 px-2.5 rounded-sm"
+             (click)="isDisignGrid.set(true)"
+          [class.bg-blue-800]="isDisignGrid()"
+          [class.text-white]="isDisignGrid()"
+          >
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none">
+            <rect x="5" y="5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="2" />
+            <rect x="14" y="5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="2" />
+            <rect x="5" y="14" width="5" height="5" rx="1" stroke="currentColor" stroke-width="2" />
+            <rect x="14" y="14" width="5" height="5" rx="1" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+
+
+
+
+        <div class="relative inline-block border border-blue-800 rounded-sm ">
+
+          <select #orden class="appearance-none py-2 pl-2.5 pr-10
+              text-sm font-bold uppercase text-blue-800
+              outline-none cursor-pointer lg:text-[16px]"
+              (click)="typeOrden.set(orden.value)"
+              >
+
+            <option selected disabled>SORT BY</option>
+            <option value="asc" class="uppercase">Ascending</option>
+            <option value="desc" class="uppercase">Descending</option>
+
+
+          </select>
+
+
+          <div class="absolute right-8 top-1/2 h-5 w-px -translate-y-1/2 bg-blue-800"></div>
+
+
+          <svg class="absolute right-2 top-1/2 w-4 h-4 -translate-y-1/2 text-blue-800 pointer-events-none"
+            viewBox="0 0 20 20" fill="none">
+            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+
+
+    @if(isDisignGrid()){
+
+      <div class="grid sm:grid-cols-2 gap-9 lg:grid-cols-3 xl:grid-cols-4 mb-12">
+
+
+        @for(brand of brands(); track $index){
+          <div class="h-110 shadow rounded-3xl grid grid-rows-2 overflow-hidden animate-slide-up-fade">
+
+            <div class="bg-gray-100 flex justify-center items-center ">
+              <img class="max-w-5/6" [src]="brand.logo_marca" alt="marca">
+            </div>
+
+            <div class="p-7 relative">
+
+              <p
+                class="absolute top-0 -translate-y-1/2 bg-yellow-100 py-0.5 px-4 rounded-4xl font-semibold flex items-center gap-1.5 text-sm lg:text-[16px]">
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" class="w-5 h-5">
+                  <path
+                    d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z" />
+                  <path d="M9 9v6" />
+                </svg>
+
+                Instant Coupon
+              </p>
+
+              <div class="flex flex-col h-full ">
+                <div class="">
+                  <p class="text-gray-500 text-sm lg:text-[16px] mb-1.5">{{brand.nombre_marca}}</p>
+                  <p class="font-bold text-lg lg:text-xl  line-clamp-3 ">{{brand.promo_marca}}</p>
+
+                </div>
+
+
+                  <a href="" class="mt-auto flex items-end gap-2 text-sm lg:text-[16px]"> Get Coupon
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" class="w-5 h-5 text-blue-800">
+                      <path d="M5 12h14" />
+                      <path d="m13 5 7 7-7 7" />
+                    </svg>
+                    </a>
+
+
+              </div>
+
+
+
+
+
+
+            </div>
+          </div>
+
+        } @empty {
+
+          <p class="text-2xl py-10 text-center col-start-1 col-end-5">Without results</p>
+        }
+
+
+
+
+
+
+
+
+
+      </div>
+
+    } @else {
+
+
+      <div class="hidden md:grid md:grid-rows-1 md:max-w-5/6 xl:max-w-3/6 mx-auto gap-9 mb-10">
+
+
+
+       @for(brand of brands(); track $index){
+
+         <div class="h-64  shadow rounded-3xl grid grid-cols-2 overflow-hidden animate-slide-up-fade ">
+
+           <div class="bg-gray-100 p-7 flex justify-center items-center">
+             <img class="max-w-5/6" [src]="brand.logo_marca" alt="marca">
+           </div>
+
+           <div class="p-7 text-center flex flex-col justify-center items-center">
+
+             <div>
+               <p
+                 class=" bg-yellow-100 py-0.5 px-4 rounded-4xl font-semibold  flex items-center gap-1.5  text-sm mb-3 lg:text-[16px]">
+
+
+                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" class="w-5 h-5">
+                   <path
+                     d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z" />
+                   <path d="M9 9v6" />
+                 </svg>
+
+
+                 Instant Coupon
+
+
+               </p>
+
+             </div>
+
+
+
+             <div class="mb-3">
+               <p class="text-gray-500 text-sm mb-1.5 lg:text-[16px]">{{brand.nombre_marca}}</p>
+               <p class="font-bold text-lg lg:text-xl line-clamp-3">{{brand.promo_marca}}</p>
+
+             </div>
+
+
+             <a href="" class="flex items-end gap-2  text-sm lg:text-[16px]">
+
+               Get Coupon
+
+               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" class="w-5 h-5 text-blue-800">
+                 <path d="M5 12h14" />
+                 <path d="m13 5 7 7-7 7" />
+               </svg>
+
+             </a>
+
+
+
+
+
+
+
+
+           </div>
+
+         </div>
+
+       } @empty {
+
+          <p class="text-2xl py-10 text-center ">Without results</p>
+        }
+
+
+
+       </div>
+
+    }
+
+
+
+
+
+
+
+  </div>
+
+
+
+  <button class="flex items-end gap-2.5 uppercase text-sm font-semibold lg:text-[16px] mx-auto cursor-pointer">
+    More instant coupons
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     class="w-5 h-5 text-blue-800">
+  <path d="m9 18 6-6-6-6"/>
+</svg>
+  </button>
+
+
+
+
+
+
+</section>
